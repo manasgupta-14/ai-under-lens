@@ -1,87 +1,26 @@
-import { Link } from 'react-router-dom'
+import { Hero, Section, Cards } from '../components/Blocks.jsx'
 import Form from '../components/Form.jsx'
-import Icon from '../components/Icon.jsx'
-import Net from '../components/Net.jsx'
 
 export default function Industry() {
+  const go = () => document.getElementById('other')?.scrollIntoView({ behavior: 'smooth' })
   return (
     <>
-<section className="hero">
-<Net />
-<div className="wrap">
-<div className="pill">An early-stage effort based in Gurugram, India</div>
-<h1>
-<span className="w" style={{animationDelay:"0.00s"}}>Link</span>{" "}<span className="w" style={{animationDelay:"0.09s"}}>your</span>{" "}<span className="w" style={{animationDelay:"0.18s"}}>experience</span>{" "}<span className="w" style={{animationDelay:"0.27s"}}>with</span>{" "}<span className="w" style={{animationDelay:"0.36s"}}>rising</span>{" "}<span className="w" style={{animationDelay:"0.45s"}}>talent.</span>
-</h1>
-<p>Meant for founders, chief executives, tech chiefs, investors, scholars and professionals.</p>
-<div className="tags">
-<span>Live issues</span>
-<span>Viewpoints</span>
-<span>Comments</span>
-</div>
-</div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>Add value by sharing what you know</h2>
-<div className="grid">
-<div className="card">
-<Icon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11" />
-<h3>Propose a topic to study</h3>
-<p>Share a genuine problem from your field.</p>
-</div>
-<div className="card">
-<Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-<h3>Offer your view</h3>
-<p>Either written or spoken.</p>
-</div>
-<div className="card">
-<Icon d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4" />
-<h3>Look over a research proposal</h3>
-<p>Comment on work that is still developing.</p>
-</div>
-</div>
-</div>
-</section>
-<section className="alt">
-<div className="wrap">
-<h2>Let us know what interests you</h2>
-<Form>
-<label>Your name<input name="Full name" type="text" required />
-</label>
-<label>Mail address<input name="Email" type="email" required />
-</label>
-<label>Company or group<input name="Organization" type="text" required />
-</label>
-<label>Your position<input name="Role" type="text" required />
-</label>
-<label>How to take part<select name="Engagement" required>
-<option value="">Select an option</option>
-<option>Put forward an issue</option>
-<option>Offer your view</option>
-<option>Assess a proposal</option>
-</select>
-</label>
-<label>Field that draws you<textarea name="Area of interest" rows="4" required>
-</textarea>
-</label>
-<label className="ck">
-<input type="checkbox" required />I won't share any private or sensitive details.</label>
-<button>Submit details</button>
-</Form>
-</div>
-</section>
-<section className="join">
-<div className="wrap">
-<div className="joinbox">
-<div>
-<h2>Is there a curious student you know?</h2>
-<p>A single referral might help a person explore a field, build a skill or spot a path that was new to them.</p>
-</div>
-<Link className="btn" to="/refer">Recommend a student</Link>
-</div>
-</div>
-</section>
+<Hero pill="Industry" title="You see the problem. Help us study it." text="You know what happens when a tool is used every day: what it costs, where it fails and what people need."><button type="button" className="ghost" onClick={go}>Other ways to help</button></Hero>
+<Section title="From your words to research" intro="These are examples, not past projects.">
+<Cards items={[["“Every seller says their chatbot saves money.”", "We ask: is there proof that it does? You may get a summary of the studies."],
+["“Which AI tool is safe for customer data?”", "We ask: what do the makers say about privacy, and what is missing? You may get a risk note."],
+["“Our small clinic still does this by hand.”", "We ask: is there a good tool for this task yet? You may get an opportunity report."]]} />
+</Section>
+<Section title="What you may gain">
+<Cards items={[["Fresh talent", "Meet curious undergraduates and see how they think."], ["Useful findings", "Look at your sector’s challenges from another angle."], ["New partners", "Connect with academics and explore ideas worth building together."]]} />
+</Section>
+<Section title="Share a problem" mid alt>
+<p>Do not send confidential information. We cannot study every problem, results stay honest and hiring is not guaranteed.</p><br />
+<Form button="Share a problem" done="Thank you. We cannot study every question, but we have recorded yours." fields={[['What should we look into? *', 'area'], ['Who would the answer help? *'], ['Email *', 'email']]} />
+</Section>
+<Section id="other" title="Other ways to help" mid intro="Share your view or comment on a research idea.">
+<Form fields={[['Full name *'], ['Email *', 'email'], ['Organisation *'], ['Your role *'], ['What would you like to do? *', 'select', ['Share my view', 'Comment on a research idea']], ['Your area of work *', 'area']]} />
+</Section>
     </>
   )
 }

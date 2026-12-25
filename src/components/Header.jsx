@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
-const NAV = [["about", "Who We Are"], ["research", "Our Studies"], ["conversations", "Dialogues"], ["young-researchers", "Student Scholars"], ["universities", "Campuses"], ["industry", "Businesses"], ["refer", "Recommend"], ["contact", "Reach Us"], ["apply", "Join In"]]
+const NAV = [["about", "About"], ["research", "Research"], ["conversations", "Conversations"], ["young-researchers", "Young Researchers"]]
+const WORK = [["universities", "Universities"], ["industry", "Industry"], ["researchers", "Researchers and academics"], ["refer", "Refer a student"]]
 
 export default function Header() {
   const { pathname } = useLocation()
@@ -33,11 +34,17 @@ export default function Header() {
 <circle cx="20" cy="20" r="11" opacity=".4"/>
 <circle className="dot" cx="20" cy="20" r="6"/>
 </svg>
-<span>AI Under Lens<small>TEST BEFORE TRUST</small>
+<span>AI Under Lens<small>BEYOND THE CLAIMS</small>
 </span>
 </Link>
           <nav className={open ? 'open' : ''}>
-            {NAV.map(([to, label]) => <NavLink key={to} to={'/' + to} className={to === 'apply' ? 'join-btn' : undefined}>{label}</NavLink>)}
+            {NAV.map(([to, label]) => <NavLink key={to} to={'/' + to}>{label}</NavLink>)}
+            <div className="drop">
+              <span tabIndex="0">Work with us ▾</span>
+              <div>{WORK.map(([to, label]) => <NavLink key={to} to={'/' + to} onClick={e => e.currentTarget.blur()}>{label}</NavLink>)}</div>
+            </div>
+            <NavLink to="/contact">Contact</NavLink>
+            <NavLink to="/apply" className="join-btn">Apply</NavLink>
           </nav>
           <button id="menu" className="ghost" aria-label="Navigation" onClick={() => setOpenAt(open ? null : pathname)}>☰</button>
         </div>

@@ -1,87 +1,29 @@
-import { Link } from 'react-router-dom'
+import { Hero, Section, Cards } from '../components/Blocks.jsx'
+import Zigzag from '../components/Zigzag.jsx'
 import Form from '../components/Form.jsx'
-import Icon from '../components/Icon.jsx'
-import Net from '../components/Net.jsx'
 
 export default function Universities() {
   return (
     <>
-<section className="hero">
-<Net />
-<div className="wrap">
-<div className="pill">An early-stage effort based in Gurugram, India</div>
-<h1>
-<span className="w" style={{animationDelay:"0.00s"}}>Bring</span>{" "}<span className="w" style={{animationDelay:"0.09s"}}>classrooms</span>{" "}<span className="w" style={{animationDelay:"0.18s"}}>closer</span>{" "}<span className="w" style={{animationDelay:"0.27s"}}>to</span>{" "}<span className="w" style={{animationDelay:"0.36s"}}>how</span>{" "}<span className="w" style={{animationDelay:"0.45s"}}>industry</span>{" "}<span className="w" style={{animationDelay:"0.54s"}}>really</span>{" "}<span className="w" style={{animationDelay:"0.63s"}}>works.</span>
-</h1>
-<p>An early-stage invite. We decide the extent and credit together.</p>
-<div className="tags">
-<span>Spreading the word</span>
-<span>Campus projects</span>
-<span>Shared studies</span>
-</div>
-</div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>Work with us in three ways</h2>
-<div className="grid">
-<div className="card">
-<Icon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11" />
-<h3>Ally for spreading the word</h3>
-<p>Tell keen students about the programme.</p>
-</div>
-<div className="card">
-<Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-<h3>Teaching ally</h3>
-<p>Match projects to your academic goals.</p>
-</div>
-<div className="card">
-<Icon d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4" />
-<h3>Study ally</h3>
-<p>Shared studies, papers and new-idea projects.</p>
-</div>
-</div>
-</div>
-</section>
-<section className="alt">
-<div className="wrap">
-<h2>Begin a chat</h2>
-<Form>
-<label>Your name<input name="Full name" type="text" required />
-</label>
-<label>Mail address<input name="Email" type="email" required />
-</label>
-<label>College or institute<input name="Institution" type="text" required />
-</label>
-<label>Job title<input name="Designation" type="text" required />
-</label>
-<label>Way of joining<select name="Participation" required>
-<option value="">Select an option</option>
-<option>Ally for spreading the word</option>
-<option>Teaching ally</option>
-<option>Study ally</option>
-</select>
-</label>
-<label>Which option interests you?<textarea name="Which option interests you?" rows="4" required>
-</textarea>
-</label>
-<label className="ck">
-<input type="checkbox" required />I won't share any private or sensitive details.</label>
-<button>Submit details</button>
-</Form>
-</div>
-</section>
-<section className="join">
-<div className="wrap">
-<div className="joinbox">
-<div>
-<h2>Is there a curious student you know?</h2>
-<p>A single referral might help a person explore a field, build a skill or spot a path that was new to them.</p>
-</div>
-<Link className="btn" to="/refer">Recommend a student</Link>
-</div>
-</div>
-</section>
+<Hero pill="Universities" title="Let your students research real problems." text="Along with regular classes. We are at the founding stage and invite universities to shape this with us." />
+<Section title="What students get">
+<Cards items={[["Learn by doing", "Ask, check and write."],
+["Subjects meet", "Engineering, law, commerce and design look at one problem."],
+["Classroom meets real life", "Real products and real questions."],
+["Seeds of new ventures", "Problems from industry can spark student innovation and startups."]]} />
+</Section>
+<Section title="Start where it suits you" alt>
+<Cards items={[["Tell students", "Share the program page. Proposed."],
+["Involve a teacher", "Agree the time they can give. Proposed."],
+["Research together", "Agree the scope, roles and credit in writing. Possible later."]]} />
+</Section>
+<Section title="Picture this" mid>
+<p>This is an example, not a past project. A commerce teacher asks, “Can AI help small shops?” Three students test a few tools and bring back a short report for class.</p><br />
+<Zigzag items={[["Write to us", "A short form is enough."], ["Share your goals", "Tell us about your students."], ["Agree in writing", "Scope, roles and credit."], ["Start small", "Grow only if it works."]]} />
+</Section>
+<Section title="Talk to us" mid>
+<Form button="Talk to us" fields={[['Full name *'], ['Email *', 'email'], ['University or college *'], ['Your position *'], ['How would you like to take part? *', 'select', ['Tell students', 'Involve a teacher', 'Research together']], ['What would you like to discuss? *', 'area']]} />
+</Section>
     </>
   )
 }

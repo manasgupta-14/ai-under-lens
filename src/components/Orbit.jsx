@@ -5,7 +5,7 @@ export default function Orbit() {
   useEffect(() => {
     const cv = ref.current
     let raf
-const g=cv.getContext('2d'),names=['Tech','Commerce','Safety','Legal','People','Ventures'],still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
+const g=cv.getContext('2d'),names=['Technology','Business','Trust','Law','People','New ideas'],still=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2;
 let mx=0,my=0,ex=0,ey=0;cv.onpointermove=e=>{mx=e.offsetX/cv.clientWidth-.5;my=e.offsetY/cv.clientHeight-.5};cv.onpointerleave=()=>mx=my=0;
 const dots=Array.from({length:240},(_,i)=>{const y=1-2*(i+.5)/240,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
 const disc=(x,y,r,f,a=1)=>{g.globalAlpha=a;g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.globalAlpha=1};

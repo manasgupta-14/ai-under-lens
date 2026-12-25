@@ -5,6 +5,8 @@ import Footer from './components/Footer.jsx'
 import { calm } from './calm.js'
 import usePageEffects from './usePageEffects.js'
 import Home from './pages/Home.jsx'
+import ClaimCheck from './pages/ClaimCheck.jsx'
+import Researchers from './pages/Researchers.jsx'
 import About from './pages/About.jsx'
 import Apply from './pages/Apply.jsx'
 import Contact from './pages/Contact.jsx'
@@ -15,7 +17,20 @@ import Research from './pages/Research.jsx'
 import Universities from './pages/Universities.jsx'
 import YoungResearchers from './pages/YoungResearchers.jsx'
 
-const TITLES = {"/": "Test before you trust | AI Under Lens", "/about": "Who We Are | AI Under Lens", "/apply": "Join In | AI Under Lens", "/contact": "Reach Us | AI Under Lens", "/conversations": "Dialogues | AI Under Lens", "/industry": "Businesses | AI Under Lens", "/refer": "Recommend | AI Under Lens", "/research": "Our Studies | AI Under Lens", "/universities": "Campuses | AI Under Lens", "/young-researchers": "Student Scholars | AI Under Lens"}
+const META = {
+  '/': ['Look beyond the claims | AI Under Lens', 'We check what AI can really do, and help students research it.'],
+  '/about': ['About | AI Under Lens', 'We look before we believe.'],
+  '/research': ['Research | AI Under Lens', 'What can AI really do? Questions, proof and clear answers.'],
+  '/claim-check': ['Claim Check | AI Under Lens', 'You heard it. But is it true?'],
+  '/conversations': ['Leadership Conversations | AI Under Lens', 'Planned talks with people who build and use AI.'],
+  '/young-researchers': ['Young Researchers Program | AI Under Lens', 'A proposed 12-week unpaid research program for undergraduates.'],
+  '/apply': ['Student application | AI Under Lens', 'Prepare your answers for the Young Researchers Program.'],
+  '/universities': ['University Partnerships | AI Under Lens', 'Student research and joint projects with universities.'],
+  '/industry': ['Share a real problem | AI Under Lens', 'Tell us a problem from your work. Help us study it.'],
+  '/researchers': ['Researchers and academics | AI Under Lens', 'Study AI across subjects with us.'],
+  '/refer': ['Refer a student | AI Under Lens', 'Share the program with a curious student.'],
+  '/contact': ['Contact | AI Under Lens', 'Ask a question, share an idea or point out a mistake.'],
+}
 
 export default function App() {
   const { pathname } = useLocation()
@@ -29,7 +44,7 @@ export default function App() {
     const t = setTimeout(() => setIntro(false), 1700)
     return () => clearTimeout(t)
   }, [intro])
-  useEffect(() => { document.title = TITLES[pathname] ?? TITLES['/']; scrollTo(0, 0) }, [pathname])
+  useEffect(() => { const [title, text] = META[pathname] ?? META['/']; document.title = title; document.querySelector('meta[name="description"]')?.setAttribute('content', text); scrollTo(0, 0) }, [pathname])
   return (
     <>
       <div id="prog" />
@@ -38,6 +53,8 @@ export default function App() {
       <main key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/claim-check" element={<ClaimCheck />} />
+          <Route path="/researchers" element={<Researchers />} />
           <Route path="/about" element={<About />} />
           <Route path="/apply" element={<Apply />} />
           <Route path="/contact" element={<Contact />} />

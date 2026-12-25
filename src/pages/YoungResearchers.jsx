@@ -1,149 +1,53 @@
+import { Hero, Section, Cards, Join } from '../components/Blocks.jsx'
+import Zigzag from '../components/Zigzag.jsx'
 import { Link } from 'react-router-dom'
-import Icon from '../components/Icon.jsx'
-import Net from '../components/Net.jsx'
+
+const FAQ = [["Will I be paid?", "No."],
+["Is this an internship?", "No. It is a research learning program."],
+["Do I need coding or AI knowledge?", "No."],
+["Is the certificate accredited?", "No. It is issued by AI Under Lens."],
+["Will I meet industry people?", "Maybe, if your project needs it and someone is available."],
+["What happens after?", "More research, higher study or a project may follow, if it suits both sides. No promise."],
+["Where is it?", "We are based in Gurugram. Online or in person is agreed before you join."],
+["Can I leave?", "Yes, at any time. It will not affect your college studies."]]
 
 export default function YoungResearchers() {
   return (
     <>
-<section className="hero">
-<Net />
-<div className="wrap">
-<div className="pill">An early-stage effort based in Gurugram, India</div>
-<h1>
-<span className="w" style={{animationDelay:"0.00s"}}>A</span>{" "}<span className="w" style={{animationDelay:"0.09s"}}>degree</span>{" "}<span className="w" style={{animationDelay:"0.18s"}}>alone</span>{" "}<span className="w" style={{animationDelay:"0.27s"}}>isn't</span>{" "}<span className="w" style={{animationDelay:"0.36s"}}>enough</span>{" "}<span className="w" style={{animationDelay:"0.45s"}}>for</span>{" "}<span className="w" style={{animationDelay:"0.54s"}}>what</span>{" "}<span className="w" style={{animationDelay:"0.63s"}}>lies</span>{" "}<span className="w" style={{animationDelay:"0.72s"}}>ahead.</span>
-</h1>
-<p>Joining is optional and carries no payment. The plan runs 12 weeks, needing roughly 4–6 hours weekly next to your degree.</p>
-<div className="tags">
-<span>Three months</span>
-<span>4–6 hrs weekly</span>
-<span>Work samples</span>
-<span>Proof of completion</span>
-</div>
-</div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>What's in it for you</h2>
-<div className="grid">
-<div className="card">
-<Icon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11" />
-<h3>A look inside industry</h3>
-<p>Actual firms, their products and their hurdles.</p>
-</div>
-<div className="card">
-<Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-<h3>A body of work</h3>
-<p>Projects that reveal your way of reasoning.</p>
-</div>
-<div className="card">
-<Icon d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4" />
-<h3>A clearer career path</h3>
-<p>Areas that suit what you're good at.</p>
-</div>
-<div className="card">
-<Icon d="M10 3a7 7 0 1 0 .1 0M15 15l6 6" />
-<h3>Contacts</h3>
-<p>Fellow students and professionals, when chances come up.</p>
-</div>
-</div>
-</div>
-</section>
-<section className="alt">
-<div className="wrap">
-<h2>The 12-week plan</h2>
-<ol className="steps">
-<li>
-<h3>Weeks 1–2: discover</h3>
-<p>Get to know research methods and pick your topic.</p>
-</li>
-<li>
-<h3>Weeks 3–6: dig in</h3>
-<p>Collect material and put together an organised analysis.</p>
-</li>
-<li>
-<h3>Weeks 7–12: create</h3>
-<p>Improve your results using feedback and finish your final work.</p>
-</li>
-<li>
-<h3>Once the pilot ends, keep going</h3>
-<p>Collect your certificate and, if both sides agree, plan what follows.</p>
-</li>
-</ol>
-</div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>Pick an angle</h2>
-<div className="grid">
-<div className="card">
-<Icon d="M9 4a4 4 0 1 0 .1 0M2 21c0-9 14-9 14 0M17 5a4 4 0 0 1 0 7M19 15c2 1 3 3 3 6" />
-<h3>Tech and new ideas</h3>
-<p>New AI tools, models, agents and what they can do.</p>
-</div>
-<div className="card">
-<Icon d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
-<h3>Commerce and money matters</h3>
-<p>How they earn, who uses them, their worth and unmet needs.</p>
-</div>
-<div className="card">
-<Icon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11" />
-<h3>Safety and reliability</h3>
-<p>Safety, personal data, threats and the ability to recover.</p>
-</div>
-<div className="card">
-<Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-<h3>Rules and oversight</h3>
-<p>Rules, answerability, ethics and careful use.</p>
-</div>
-<div className="card">
-<Icon d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4" />
-<h3>Effect on people and society</h3>
-<p>How AI shows up in learning, jobs, health and daily life.</p>
-</div>
-<div className="card">
-<Icon d="M10 3a7 7 0 1 0 .1 0M15 15l6 6" />
-<h3>Startups and ventures</h3>
-<p>Open problems and untapped chances.</p>
-</div>
-</div>
-</div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>Student queries</h2>
-<details>
-<summary>Who is eligible?</summary>
-<p>Open to any undergraduate stream. Prior jobs or AI know-how aren't required.</p>
-</details>
-<details>
-<summary>Do I get paid?</summary>
-<p>At first, taking part is by choice and unpaid.</p>
-</details>
-<details>
-<summary>How are students chosen?</summary>
-<p>You show interest, try a small reasoning task, talk with us to check the fit and go through the terms.</p>
-</details>
-<details>
-<summary>What proof of completion do I get?</summary>
-<p>Finish the programme and you receive an AI Under Lens Research Experience Certificate.</p>
-</details>
-<p>
-<br />
-<Link className="btn" to="/apply">Join In</Link>
-</p>
-</div>
-</section>
-<section className="join">
-<div className="wrap">
-<div className="joinbox">
-<div>
-<h2>Is there a curious student you know?</h2>
-<p>A single referral might help a person explore a field, build a skill or spot a path that was new to them.</p>
-</div>
-<Link className="btn" to="/refer">Recommend a student</Link>
-</div>
-</div>
-</section>
+<Hero pill="Young Researchers Program · Proposed" title="Don’t just use AI. Question it." text="Pick a real question, study it step by step and finish work with your own thinking in it. For undergraduates from any subject." tags={["12 weeks", "4–6 hrs weekly", "Unpaid", "Certificate"]}><Link className="btn" to="/apply">How to apply</Link> <Link className="btn ghost" to="/refer">Tell a friend</Link></Hero>
+<Section title="Quick facts">
+<Cards items={[["How long", "About 12 weeks."],
+["Time needed", "4 to 6 hours a week."],
+["Cost and pay", "Unpaid. Any fee is still to be confirmed."],
+["At the end", "A certificate, if you finish the agreed work."]]} />
+<p className="note"><b>Please know:</b> this is not a job, internship, scholarship or placement service, and it does not promise any of these later. Application date, start date, number of places and who will guide you: to be confirmed.</p>
+</Section>
+<Section title="What you can take with you">
+<Cards items={[["A finished report", "For your portfolio."],
+["Industry view", "A clearer idea of how an industry works."],
+["Stronger skills", "Better thinking and writing."],
+["Problem spotting", "The habit of noticing problems worth solving."],
+["Career direction", "A better sense of which roles and fields suit you."],
+["People", "Contact with other students, and with professionals when a project allows."]]} />
+</Section>
+<Section title="Pick your angle" intro="Engineering, law, commerce, design, humanities: every subject is welcome.">
+<Cards items={[["Tools and technology", "What AI models and agents can actually do."], ["Money and markets", "Who buys, what it earns and what is still missing."], ["Safety and trust", "Privacy, risk and whether people can rely on it."], ["Rules and ethics", "Who is accountable, and what fair use looks like."], ["People and society", "Effects on study, jobs and health."], ["Starting something", "Unsolved needs that could become a venture."]]} />
+</Section>
+<Section title="Your 12 weeks" alt mid>
+<Zigzag items={[["Find your question", "Learn the method and choose a topic.", "Weeks 1–2"], ["Build the picture", "Collect sources and organise what they show.", "Weeks 3–6"], ["Make your case", "Write, take feedback and finish.", "Weeks 7–12"], ["Keep going", "Recognition for finished work. Next steps only if both sides agree.", "Afterwards"]]} />
+<p className="note"><b>Sample project:</b> which AI tools try to solve problems in classrooms? Compare them, note who they are for and list what is still unproven.</p>
+</Section>
+<Section title="Where it can lead" intro="Possible paths, not promises.">
+<Cards items={[["Work", "Clearer career choices and professional collaborations."], ["Further study", "A research interest you may want to specialise in."], ["Your own venture", "A gap in the market that you and others could explore."]]} />
+</Section>
+<Section title="Can I join?" mid alt>
+<p>Yes, if you are an undergraduate and curious. You do not need coding, AI knowledge or work experience.</p><br />
+<Zigzag items={[["Apply", "Tell us what interests you."], ["Short thinking task", "Show how you think."], ["A conversation", "See if it suits both sides."], ["Read terms and decide", "Join only if you agree."]]} />
+</Section>
+<Section title="Questions students ask">
+{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+</Section>
+<Join title="Your first question starts here." text="Prepare your answers before applications open." label="How to apply" to="/apply" />
     </>
   )
 }

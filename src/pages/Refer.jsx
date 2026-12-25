@@ -1,42 +1,29 @@
-import { Link } from 'react-router-dom'
-import Net from '../components/Net.jsx'
+import { useState } from 'react'
+import { Hero, Section } from '../components/Blocks.jsx'
+import Form from '../components/Form.jsx'
 
 export default function Refer() {
+  const [copied, setCopied] = useState('')
+  const link = location.href.split('#')[0] + '#/apply'
+  const msg = 'Young Researchers Program by AI Under Lens: a proposed, unpaid research program for undergraduates.'
+  const copy = () => navigator.clipboard?.writeText(link).then(() => setCopied('Link copied.'), () => setCopied('Please copy the link shown above.'))
   return (
     <>
-<section className="hero">
-<Net />
-<div className="wrap">
-<div className="pill">An early-stage effort based in Gurugram, India</div>
-<h1>
-<span className="w" style={{animationDelay:"0.00s"}}>A</span>{" "}<span className="w" style={{animationDelay:"0.09s"}}>single</span>{" "}<span className="w" style={{animationDelay:"0.18s"}}>referral</span>{" "}<span className="w" style={{animationDelay:"0.27s"}}>can</span>{" "}<span className="w" style={{animationDelay:"0.36s"}}>redirect</span>{" "}<span className="w" style={{animationDelay:"0.45s"}}>a</span>{" "}<span className="w" style={{animationDelay:"0.54s"}}>person's</span>{" "}<span className="w" style={{animationDelay:"0.63s"}}>path.</span>
-</h1>
-<p>Pass the sign-up page to a student and leave the choice to them.</p>
-<div className="tags">
-<span>Recommend a learner</span>
-<span>Pass on the link</span>
+<Hero pill="Refer a student" title="Know a curious student?" text="One message can open a new door. Share the program and let them decide. It is unpaid and open to undergraduates from any subject." />
+<Section title="Share the program" mid>
+<div className="mx-auto mt-7 max-w-[720px] rounded-[28px] border border-line bg-card p-8 text-center [&_p]:mx-auto">
+<div className="grid gap-3.5 sm:grid-cols-3">
+<a className="btn flex h-12 w-full items-center justify-center !px-2" target="_blank" rel="noreferrer" href={'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link)}>WhatsApp</a>
+<a className="btn flex h-12 w-full items-center justify-center !px-2" target="_blank" rel="noreferrer" href={'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link)}>LinkedIn</a>
+<button type="button" className="btn flex h-12 w-full items-center justify-center !px-2" onClick={copy}>Copy link</button>
 </div>
+<p className="mt-5.5 rounded-xl border border-dashed border-line px-4 py-3 text-sm break-all">{link}</p><p aria-live="polite">{copied}</p>
+<p>Please do not send us the student’s details.</p>
 </div>
-</section>
-<section className="">
-<div className="wrap">
-<h2>Recommend a student</h2>
-<p>Forward this link. Students fill in their own information.</p>
-<br />
-<Link className="btn" to="/apply">Go to the sign-up page</Link>
-</div>
-</section>
-<section className="join">
-<div className="wrap">
-<div className="joinbox">
-<div>
-<h2>Is there a curious student you know?</h2>
-<p>A single referral might help a person explore a field, build a skill or spot a path that was new to them.</p>
-</div>
-<Link className="btn" to="/apply">Recommend a student</Link>
-</div>
-</div>
-</section>
+</Section>
+<Section title="Referral note (optional)" mid alt>
+<Form fields={[['Full name *'], ['Email (optional)', 'email'], ['Where you work or study'], ['Why are you sharing the program?', 'area']]} />
+</Section>
     </>
   )
 }

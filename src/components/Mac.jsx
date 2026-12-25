@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { calm } from '../calm.js'
 
-const SETS = [['Our AI knows it all.','how far does “all” really go?','look for trials, references and weak spots.','away from the slogan, towards proof.','Request evidence: who ran the test, on what, and where did it break?'],['Our system carries zero risk.','who is protected, and from what?','check outside reviews and records of failures.','from a vague promise to risks we can test.','Find out who inspected it and what dangers are still unsolved.'],['Any company can use it with success.','which firms have really tried it?','weigh outcomes, spending and setbacks.','from big words to actual examples.','Request real examples by name, the price and the source of the figures.']]
-const STEPS = ['Thinking', 'Planning', 'Redirecting']
-const full = s => ({ ask: s[0], state: 'Check finished', log: STEPS.map((n, i) => n + ': ' + s[i + 1]), end: s[4] })
+const SETS = [['AI detectors are reliable?', 'what does "reliably" mean?', 'the original studies.', 'missed AI text and wrong flags.', 'Contradicted. A detector score alone is not proof.'], ['AI tutors help students learn?', 'which kind of tutor?', 'trials with real students.', 'guided tutor and open chatbot.', 'It depends on the design.'], ['AI makes developers faster?', 'faster at which task?', 'two different trials.', 'small task and own projects.', 'Not always.']]
+const STEPS = ['Ask', 'Read', 'Test']
+const full = s => ({ ask: s[0], state: 'Draft check', log: STEPS.map((n, i) => n + ': ' + s[i + 1]), end: s[4] })
 
 export default function Mac() {
   const ref = useRef(null)
@@ -28,7 +29,7 @@ export default function Mac() {
           await type(name + ': ' + s[k + 1], x => ({ log: [...log, x] }))
           log.push(name + ': ' + s[k + 1])
         }
-        set({ state: 'Check finished' })
+        set({ state: 'Draft check' })
         await type(s[4], x => ({ end: x }))
         await wait(3800)
       }
@@ -51,9 +52,9 @@ export default function Mac() {
       <div className="screen">
         <div className="top">
           <button type="button" aria-label="Shut this panel" onClick={() => setMode('closed')}>×</button>
-          <button type="button" aria-label="Shrink this panel" onClick={() => setMode('min')}>−</button>
-          <button type="button" aria-label="Change panel size" onClick={() => setMode(m => m === 'max' ? '' : 'max')}>+</button>
-          <span>A sample check by AI Under Lens</span>
+          <button type="button" data-w="min" aria-label="Shrink this panel" onClick={() => setMode('min')}>−</button>
+          <button type="button" data-w="max" aria-label="Change panel size" onClick={() => setMode(m => m === 'max' ? '' : 'max')}>+</button>
+          <span>A draft check by AI Under Lens</span>
         </div>
         <div className="chat">
           <p className="ask">{v.ask}</p>
@@ -61,6 +62,7 @@ export default function Mac() {
           <ul className="log">{v.log.map((t, i) => <li key={i}>{t}</li>)}</ul>
           <p className="verdict">{v.end}</p>
         </div>
+        <div className="foot"><Link className="more" to="/claim-check">See all claim checks<i aria-hidden="true">→</i></Link></div>
         <button type="button" className="reopen" onClick={() => setMode('')}>View the check</button>
       </div>
     </div>
