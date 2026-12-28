@@ -13,7 +13,7 @@ export default function Footer() {
     <footer>
       <div className="wrap cols">
         <div>
-          <Logo />
+          <Logo full />
           <p>Independent research, industry perspectives and emerging talent — connecting knowledge, relationships and opportunities beyond the headlines.</p>
         </div>
         <List title="Explore" items={EXPLORE} />

@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import useAdvanced from './useAdvanced.js'
+import 'lenis/dist/lenis.css'
+import useMotion from './useMotion.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
@@ -29,6 +32,8 @@ const PAGES = [
 
 export default function App() {
   const { pathname } = useLocation()
+  useMotion(pathname)
+  useAdvanced(pathname)
   useEffect(() => {
     const clean = p => p.replace(/\/+$/, '')
     const page = PAGES.find(([path]) => clean(path) === clean(pathname)) ?? PAGES[0]
@@ -37,6 +42,8 @@ export default function App() {
   }, [pathname])
   return (
     <>
+      <div className="wipe" aria-hidden="true"><i /><i /></div>
+      <div className="progress" aria-hidden="true" />
       <Header />
       <main key={pathname}>
         <Routes>

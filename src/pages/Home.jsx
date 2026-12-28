@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Section, Heading, Cards, Join } from '../components/Blocks.jsx'
+import Robot from '../components/Robot.jsx'
 import students from '../assets/students.jpg'
 
 export default function Home() {
   return (
     <>
-      <section className="hero home"><div className="wrap two">
+      <section className="hero home"><div className="wrap hero-grid">
         <div>
           <p className="eyebrow">Independent research · AI &amp; emerging technology</p>
           <h1>Look beyond<br />the <em>claims.</em></h1>
@@ -15,10 +16,7 @@ export default function Home() {
             <Link className="btn outline-light" to="/yrp/">Young Researchers Program</Link>
           </div>
         </div>
-        <div className="lens" aria-hidden="true">
-          <i /><i /><i /><i />
-          <span className="t1">Evidence</span><span className="t2">Impact</span><span className="t3">Independent perspective</span>
-        </div>
+        <Robot name="home" />
       </div></section>
 
       <Section>

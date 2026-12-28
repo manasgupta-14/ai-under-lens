@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
+import mark from '../assets/logo-mark.png'
+import fullLight from '../assets/logo-full-light.png'
 
-export default function Logo() {
+// full: logo with tagline, white lettering for the dark footer
+export default function Logo({ full }) {
   return (
-    <Link className="logo" to="/">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" />
-        <circle cx="20" cy="20" r="11" className="faint" />
-        <circle cx="20" cy="20" r="6" className="dot" />
-      </svg>
-      <span>AI Under Lens<small>BEYOND THE CLAIMS</small></span>
+    <Link className={full ? 'logo full' : 'logo'} to="/">
+      <img src={full ? fullLight : mark} alt={full ? 'AI Under Lens. Beyond claims. Into capabilities.' : 'AI Under Lens'} />
     </Link>
   )
 }

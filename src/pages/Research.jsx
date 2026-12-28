@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Hero, Section, Heading, Cards, Steps, Note } from '../components/Blocks.jsx'
+import Icon from '../components/Icon.jsx'
 import { TRACK_CARDS } from '../tracks.js'
 
 const FILTERS = ['All', 'Technology', 'Business', 'Trust', 'Society']
@@ -35,7 +36,7 @@ export default function Research() {
         <Heading eyebrow="Proposed research agenda" title="Questions worth exploring" side="Explore proposed projects that could develop industry intelligence, practical research skills and fresh perspectives." />
         <div className="filters">{FILTERS.map(f => <button type="button" key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div>
         <div className="grid c3">{TOPICS.filter(t => filter === 'All' || t[0] === filter).map(([tag, title, text, output]) => (
-          <article className="card" key={title}><span className="tag">{tag}</span><h3>{title}</h3><p>{text}</p><p><b>Potential output:</b> {output}</p></article>
+          <article className="card" key={title}><Icon name={title} /><span className="tag">{tag}</span><h3>{title}</h3><p>{text}</p><p><b>Potential output:</b> {output}</p></article>
         ))}</div>
       </Section>
       <Section alt>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Hero, Section, Heading, Cards, Steps, Note, Join } from '../components/Blocks.jsx'
+import Icon from '../components/Icon.jsx'
 import { TRACK_CARDS } from '../tracks.js'
 import { FAQ } from '../unseen.js'
 import students from '../assets/students.jpg'
@@ -49,7 +50,7 @@ export default function YoungResearchers() {
           ['Weeks 7–12', 'Contribute', 'Develop findings, refine your work with feedback and complete the agreed research output.'],
           ['After the pilot', 'Continue', 'Earn recognition for successful completion and explore further opportunities by mutual agreement.'],
         ]} />
-        <div className="example"><span className="tag">Illustrative project</span><h3>Which AI tools are addressing challenges in education?</h3><p>Compare products, map their intended users and identify evidence, limitations and unanswered questions. The result could be a research brief that demonstrates how you think, not simply what you know.</p></div>
+        <div className="example"><Icon name="Which AI tools are addressing challenges in education?" /><span className="tag">Illustrative project</span><h3>Which AI tools are addressing challenges in education?</h3><p>Compare products, map their intended users and identify evidence, limitations and unanswered questions. The result could be a research brief that demonstrates how you think, not simply what you know.</p></div>
       </Section>
       <Section>
         <Heading eyebrow="Beyond the program" title="Your journey does not have to end here" side="Your interests, capabilities, contributions and relationships can open new avenues over time. Further research, professional opportunities, industry collaborations and commercial or entrepreneurial projects may emerge where there is a mutual fit." />

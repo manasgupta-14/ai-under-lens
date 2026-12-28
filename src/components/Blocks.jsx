@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
+import Icon from './Icon.jsx'
+import Robot from './Robot.jsx'
 
 export const Hero = ({ eyebrow, title, text }) => (
-  <section className="hero"><div className="wrap">
-    <p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{text}</p>
+  <section className="hero"><div className="wrap hero-grid">
+    <div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lead">{text}</p></div>
+    <Robot name={eyebrow} />
   </div></section>
 )
 
@@ -19,9 +22,9 @@ export const Heading = ({ eyebrow, title, side }) => (
 
 // items: [title, text, icon?, linkLabel?, linkTo?]
 export const Cards = ({ items, cols = 3 }) => (
-  <div className={`grid c${cols}`}>{items.map(([title, text, icon, label, to]) => (
+  <div className={`grid c${cols}`}>{items.map(([title, text, , label, to]) => (
     <article className="card" key={title}>
-      {icon && <span className="icon" aria-hidden="true">{icon}</span>}
+      <Icon name={title} />
       <h3>{title}</h3><p>{text}</p>
       {label && <Link className="more" to={to}>{label}</Link>}
     </article>
@@ -31,7 +34,7 @@ export const Cards = ({ items, cols = 3 }) => (
 // items: [small label, title, text]
 export const Steps = ({ items }) => (
   <ol className="steps">{items.map(([tag, title, text]) => (
-    <li key={title}><small>{tag}</small><h3>{title}</h3><p>{text}</p></li>
+    <li key={title}><Icon name={title} /><small>{tag}</small><h3>{title}</h3><p>{text}</p></li>
   ))}</ol>
 )
 
