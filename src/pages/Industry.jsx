@@ -1,26 +1,31 @@
-import { Hero, Section, Cards } from '../components/Blocks.jsx'
+import { Hero, Section, Heading, Cards } from '../components/Blocks.jsx'
 import Form from '../components/Form.jsx'
+import { OPTIONS } from '../unseen.js'
 
 export default function Industry() {
-  const go = () => document.getElementById('other')?.scrollIntoView({ behavior: 'smooth' })
   return (
     <>
-<Hero pill="Industry" title="You see the problem. Help us study it." text="You know what happens when a tool is used every day: what it costs, where it fails and what people need."><button type="button" className="ghost" onClick={go}>Other ways to help</button></Hero>
-<Section title="From your words to research" intro="These are examples, not past projects.">
-<Cards items={[["“Every seller says their chatbot saves money.”", "We ask: is there proof that it does? You may get a summary of the studies."],
-["“Which AI tool is safe for customer data?”", "We ask: what do the makers say about privacy, and what is missing? You may get a risk note."],
-["“Our small clinic still does this by hand.”", "We ask: is there a good tool for this task yet? You may get an opportunity report."]]} />
-</Section>
-<Section title="What you may gain">
-<Cards items={[["Fresh talent", "Meet curious undergraduates and see how they think."], ["Useful findings", "Look at your sector’s challenges from another angle."], ["New partners", "Connect with academics and explore ideas worth building together."]]} />
-</Section>
-<Section title="Share a problem" mid alt>
-<p>Do not send confidential information. We cannot study every problem, results stay honest and hiring is not guaranteed.</p><br />
-<Form button="Share a problem" done="Thank you. We cannot study every question, but we have recorded yours." fields={[['What should we look into? *', 'area'], ['Who would the answer help? *'], ['Email *', 'email']]} />
-</Section>
-<Section id="other" title="Other ways to help" mid intro="Share your view or comment on a research idea.">
-<Form fields={[['Full name *'], ['Email *', 'email'], ['Organisation *'], ['Your role *'], ['What would you like to do? *', 'select', ['Share my view', 'Comment on a research idea']], ['Your area of work *', 'area']]} />
-</Section>
+      <Hero eyebrow="Industry participation" title="Connect experience with emerging potential." text="An invitation to founders, CEOs, CTOs, investors, researchers and practitioners to discover fresh perspectives, develop relationships and explore meaningful research and emerging talent." />
+      <Section>
+        <Heading eyebrow="Ways to participate" title="Create value through knowledge exchange" />
+        <Cards items={[
+          ['Suggest a research problem', 'Bring an industry challenge into focus and invite new perspectives on problems worth solving.', '◉'],
+          ['Share a perspective', 'Share an insight in writing or conversation and help shape understanding of your domain.', '◎'],
+          ['Review a research idea', 'Offer feedback on emerging research ideas and discover different ways of looking at your sector.', '◇'],
+        ]} />
+      </Section>
+      <Section alt>
+        <Heading eyebrow="Industry outcomes" title="Discover new perspectives and possibilities" />
+        <Cards items={[
+          ['Emerging talent', 'Engage with curious undergraduate researchers and explore future talent relationships as mutual interests develop.'],
+          ['Research insights', 'Exchange knowledge, frame important questions and explore new perspectives on industry challenges.'],
+          ['New collaborations', 'Connect with the academic and research ecosystem and explore potential innovation or commercial opportunities.'],
+        ]} />
+        <div className="two form-row gap">
+          <div><h2>Explore industry collaboration</h2><p>Choose a topic or format that fits your interests and availability. Future collaboration can evolve through mutual fit.</p></div>
+          <Form title="Industry participation inquiry" fields={[['Full name *'], ['Professional email *', 'email'], ['Organization *'], ['Role / designation *'], ['Preferred engagement *', 'select', OPTIONS.industry], ['Tell us about your area of interest *', 'area']]} />
+        </div>
+      </Section>
     </>
   )
 }

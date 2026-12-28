@@ -1,15 +1,30 @@
-import { Hero, Section, Cards } from '../components/Blocks.jsx'
+import { Hero, Section } from '../components/Blocks.jsx'
 import Form from '../components/Form.jsx'
+import { OPTIONS, NEXT_STEP_LAST } from '../unseen.js'
 
 export default function Apply() {
   return (
     <>
-      <Hero pill="Student application" title="Your first question starts here." text="Applications are not open yet. You can prepare your answers now and keep a copy." tags={["Voluntary", "Unpaid", "Any subject"]} />
-      <Section title="Before you begin">
-        <Cards items={[["What to expect", "About 12 weeks at 4–6 hours a week, fitted around college. Unpaid and voluntary."], ["What you earn", "An AI Under Lens certificate when you complete the agreed work."], ["What happens next", "Prepare your answers now. Once applications open, we review them and talk with you about fit and terms before you join."]]} />
-      </Section>
-      <Section title="Prepare your answers" mid>
-        <Form local fields={[['Full name *'], ['Email *', 'email'], ['College or university *'], ['Course *'], ['Year *', 'select', ['1st year', '2nd year', '3rd year', '4th year', '5th year']], ['Topic *', 'select', ['Technology', 'Business', 'Trust', 'Law', 'People', 'New ideas']], ['A real problem you want to study *', 'area'], ['Why do you want to join? *', 'area'], ['Hours you can give each week *', 'select', ['Less than 4', '4 to 6', 'More than 6']]]} checks={["I understand the program is unpaid.", "I am 18 or older, or I have my parent’s consent.", "I have not included sensitive information."]} />
+      <Hero eyebrow="Student application" title="Begin your research journey." text="Tell us what you are curious about, your academic background and the industry or real-world problem you would like to explore." />
+      <Section>
+        <div className="two form-row">
+          <div>
+            <p className="eyebrow">Before you apply</p>
+            <h2>Begin with curiosity. Build with purpose.</h2>
+            <div className="note">The initial research engagement is voluntary and unpaid, designed to complement undergraduate education. The proposed 12-week journey involves approximately 4–6 hours weekly, aligned with academic schedules and supervision capacity.</div>
+            <p>Build industry exposure, research experience and professional capabilities. Successful completion of the agreed research engagement will be recognized with an AI Under Lens Research Experience Certificate, issued by AI Under Lens.</p>
+            <h3>What happens next?</h3>
+            <ul>
+              <li>Prepare and review your application.</li>
+              <li>Once official intake is connected, applications can be considered for selection.</li>
+              <li>Discuss your interests, mutual fit, research goals and academic-friendly engagement terms before joining.</li>
+            </ul>
+            <p>{NEXT_STEP_LAST}</p>
+          </div>
+          <Form title="Student application"
+            fields={[['Full name *'], ['Email address *', 'email'], ['College or university *'], ['Degree / course *'], ['Year of study *', 'select', OPTIONS.year], ['Primary research interest *', 'select', OPTIONS.interest], ['Why would you like to participate? *', 'area'], ['Describe a real-world problem you would like to investigate *', 'area'], ['Approximate weekly availability *', 'select', OPTIONS.hours]]}
+            checks={['I understand that the initial engagement is voluntary, unpaid and academic-parallel, with future opportunities evolving through mutual fit and availability.']} />
+        </div>
       </Section>
     </>
   )

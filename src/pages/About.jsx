@@ -1,47 +1,37 @@
-import { Hero, Section, Cards, Join } from '../components/Blocks.jsx'
-
-const PRINCIPLES = [['Proof over publicity', 'A claim stays a claim until something supports it.'],
-  ['Wide curiosity', 'We read across technology, money, law and daily life.'],
-  ['Open about limits', 'We state our assumptions, gaps and any conflict of interest.'],
-  ['Care for people', 'We ask permission, protect privacy, give credit and keep talks constructive.']]
-
-const STAGES = [['Ready now', 'This website, three draft claim checks and one draft brief.'],
-  ['Planned', 'Our first student group, more reports and talks with leaders.'],
-  ['Later, perhaps', 'Joint research with universities and industry, and more student projects.']]
-
-const Table = ({ head, rows }) => (
-  <div className="w-full overflow-x-auto rounded-2xl border border-line bg-card">
-    <table className="w-full border-collapse text-left">
-      <thead className="bg-[var(--soft)]"><tr>{head.map(h => <th key={h} scope="col" className="px-8 py-5 font-bold">{h}</th>)}</tr></thead>
-      <tbody>{rows.map(([h, p]) => (
-        <tr key={h} className="border-t border-line align-top">
-          <th scope="row" className="w-[30%] px-8 py-6 font-bold">{h}</th><td className="px-8 py-6 text-[var(--mute)]">{p}</td>
-        </tr>
-      ))}</tbody>
-    </table>
-  </div>
-)
+import { Hero, Section, Heading, Cards, Join } from '../components/Blocks.jsx'
 
 export default function About() {
   return (
     <>
-      <Hero pill="About AI Under Lens" title="We look before we believe." text="An independent initiative that studies AI with evidence, helps people grow and watches for new opportunities." />
-      <Section title="Why we exist" mid>
-        <p className="!max-w-none text-xl">People need to know what AI can do, what it cannot do yet and how to use it with care. So we look closely at AI products and platforms: what value they really add, what makes them different and whether they can be adopted responsibly.</p>
+      <Hero eyebrow="About AI Under Lens" title="Independent thinking in an evolving AI world." text="An independent research-focused initiative connecting evidence-led exploration, human development and emerging opportunities in the AI ecosystem." />
+      <Section>
+        <div className="two">
+          <div>
+            <p className="eyebrow">Our purpose</p>
+            <h2>Understand before we conclude.</h2>
+            <p>We seek to study AI products, platforms and emerging technologies with attention to measurable business value, technical differentiation and responsible adoption.</p>
+          </div>
+          <div className="principles">
+            <h3>Our principles</h3>
+            <ul>
+              <li>Evidence before promotion — distinguish evidence from claims.</li>
+              <li>Curiosity across disciplines — technology, economics, law and society.</li>
+              <li>Independence and transparency — identify limitations, assumptions and conflicts.</li>
+              <li>Responsible engagement — privacy, consent, accurate attribution and constructive dialogue.</li>
+            </ul>
+          </div>
+        </div>
       </Section>
-      <Section title="How we think" alt>
-        <Table head={['Principle', 'What it means in our work']} rows={PRINCIPLES} />
+      <Section alt>
+        <Heading eyebrow="Institutional direction" title="Knowledge. Relationships. Possibilities." />
+        <Cards cols={2} items={[
+          ['Research', 'Develop research intelligence that reveals meaningful innovation, evidence and emerging opportunities.', '◉'],
+          ['Conversations', 'Connect industry experience with informed questions, fresh perspectives and meaningful relationships.', '◎'],
+          ['Young researchers', 'Enable emerging talent to develop industry understanding, independent perspectives and professional capabilities.', '✳'],
+          ['Opportunities', 'Explore promising market gaps, collaborations and professional or entrepreneurial avenues.', '◇'],
+        ]} />
       </Section>
-      <Section title="What we are building">
-        <Cards items={[['Research', 'Findings that separate real progress from noise and point to open opportunities.'],
-          ['Conversations', 'Experienced people meet sharp questions and new viewpoints.'],
-          ['Young researchers', 'Students learn how industries work and form their own judgement.'],
-          ['Opportunities', 'Market gaps, partnerships and career or startup paths worth exploring.']]} />
-      </Section>
-      <Section title="Where we stand">
-        <Table head={['Stage', 'What it includes']} rows={STAGES} />
-      </Section>
-      <Join title="Help shape what comes next" text="Universities, researchers, industry and curious students are welcome to build this with us." label="Get in touch" to="/contact" />
+      <Join title="Build possibilities with us" text="We are building an ecosystem where universities, researchers, industry leaders and curious minds can create meaningful value together." label="Get in touch" to="/contact/" />
     </>
   )
 }

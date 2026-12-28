@@ -1,15 +1,21 @@
 import { Hero, Section } from '../components/Blocks.jsx'
-import { Link } from 'react-router-dom'
 import Form from '../components/Form.jsx'
+import { OPTIONS } from '../unseen.js'
 
 export default function Contact() {
   return (
     <>
-<Hero pill="Contact" title="Tell us what brings you here." text="Ask a question, share an idea or point out a mistake."><Link className="btn ghost" to="/young-researchers">I am a student</Link> <Link className="btn ghost" to="/universities">I am from a university</Link> <Link className="btn ghost" to="/industry">I work in industry</Link> <Link className="btn ghost" to="/researchers">I am a researcher</Link></Hero>
-<Section title="Send a message" mid>
-<p>Email: not published yet. Place: Gurugram, India.</p><br />
-<Form done="Thank you. We have received your message and will reply by email." fields={[['Full name *'], ['Email *', 'email'], ['Topic *', 'select', ['Research', 'Claim or question', 'Young Researchers Program', 'Universities', 'Industry', 'Talks', 'A mistake on the website']], ['Your message *', 'area']]} />
-</Section>
+      <Hero eyebrow="Contact" title="Let’s explore together." text="Whether you are exploring research, university collaboration, industry participation or the Young Researchers Program, tell us what possibilities you have in mind." />
+      <Section>
+        <div className="two form-row">
+          <div>
+            <h2>Let us know what you have in mind.</h2>
+            <p>AI Under Lens is developing an ecosystem connecting academic learning, industry experience and research, with a proposed base in Gurugram, India.</p>
+            <p>Prepare a contact inquiry below. The form currently prepares a downloadable record on your device; online intake is not connected yet.</p>
+          </div>
+          <Form title="Contact inquiry" fields={[['Full name *'], ['Email address *', 'email'], ['Topic *', 'select', OPTIONS.contact], ['Your message *', 'area']]} />
+        </div>
+      </Section>
     </>
   )
 }
